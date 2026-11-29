@@ -123,7 +123,7 @@
             background-color: var(--bg);
             border: 1px solid var(--border);
             border-radius: 10px;
-            padding: 12px;
+            padding: 8px 8px 8px 12px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -131,14 +131,22 @@
             margin-bottom: 14px;
         }
 
-        .wallet-address {
+        .wallet-box:focus-within {
+            border-color: var(--solana);
+        }
+
+        .wallet-input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            outline: none;
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 0.82rem;
+            font-size: 0.85rem;
+            color: var(--text);
+        }
+
+        .wallet-input::placeholder {
             color: var(--muted);
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-            user-select: all;
         }
 
         .btn-copy {
@@ -196,21 +204,22 @@
 
         <div class="buttons">
             <!-- Botão para Doar SOL -->
-            <a class="btn btn-sol"
+            <a class="btn btn-sol" id="btnSol"
                 href="solana:AxZREcU1Wu7isR3y5LwPw6ag2aFA5nerPZCHqisiGKj8?label=Doacao&message=Obrigado%20pelo%20apoio">
                 Doar SOL
             </a>
 
             <!-- Botão para Doar BAT (Rede Solana) -->
-            <a class="btn btn-bat"
+            <a class="btn btn-bat" id="btnBat"
                 href="solana:AxZREcU1Wu7isR3y5LwPw6ag2aFA5nerPZCHqisiGKj8?spl-token=EPeUFDgHRxs9xxEPVaL6kfGQvCon7jmAWKVUHuux1Tpz&label=Doacao%20BAT&message=Obrigado%20pelo%20apoio">
                 Doar BAT
             </a>
         </div>
 
         <div class="wallet-box">
-            <span class="wallet-address" id="walletAddress">COLE_AQUI_SEU_ENDERECO_SOLANA_COMPLETO</span>
-            <button class="btn btn-copy" id="copyBtn" onclick="copyAddress()">Copiar</button>
+            <input type="text" class="wallet-input" id="walletAddress" value=""
+                placeholder="Cole ou digite seu endereço Solana aqui" aria-label="Endereço público Solana">
+            <button type="button" class="btn btn-copy" id="copyBtn" onclick="copyAddress()">Copiar</button>
         </div>
 
         <p class="hint">
@@ -224,18 +233,43 @@
     </main>
 
     <script>
+        const inputEl = document.getElementById("walletAddress");
+        const btnSol = document.getElementById("btnSol");
+        const btnBat = document.getElementById("btnBat");
+
+        function updateDonateLinks() {
+            const addr = inputEl.value.trim();
+            btnSol.href = `solana:${addr}?label=Doacao&message=Obrigado%20pelo%20apoio`;
+            btnBat.href = `solana:${addr}?spl-token=EPeUFDgHRxs9xxEPVaL6kfGQvCon7jmAWKVUHuux1Tpz&label=Doacao%20BAT&message=Obrigado%20pelo%20apoio`;
+        }
+
+        inputEl.addEventListener("input", updateDonateLinks);
+        updateDonateLinks();
+
         function copyAddress() {
-            const address = document.getElementById("walletAddress").innerText.trim();
+            const address = inputEl.value.trim();
             const btn = document.getElementById("copyBtn");
 
-            navigator.clipboard.writeText(address).then(() => {
-                btn.innerText = "Copiado!";
-                btn.classList.add("copied");
-                setTimeout(() => {
-                    btn.innerText = "Copiar";
-                    btn.classList.remove("copied");
-                }, 2000);
-            });
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(address).then(() => showCopied(btn)).catch(() => fallbackCopy(address, btn));
+            } else {
+                fallbackCopy(address, btn);
+            }
+        }
+
+        function fallbackCopy(text, btn) {
+            inputEl.select();
+            document.execCommand("copy");
+            showCopied(btn);
+        }
+
+        function showCopied(btn) {
+            btn.innerText = "Copiado!";
+            btn.classList.add("copied");
+            setTimeout(() => {
+                btn.innerText = "Copiar";
+                btn.classList.remove("copied");
+            }, 2000);
         }
     </script>
 
