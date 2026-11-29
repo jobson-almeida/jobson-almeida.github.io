@@ -1,4 +1,0 @@
-This is a Brave Creators publisher verification file.
-
-Domain: jobson-almeida.github.io
-Token: 9eedc9012ce97eb6d2e3cef6a7668eb9d53b81294afbc5a90d9a7b4db75ed1d8
