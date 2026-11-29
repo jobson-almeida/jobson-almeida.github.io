@@ -14,9 +14,6 @@
             --muted: #94a3b8;
             --brave: #ff5500;
             --brave-hover: #e04b00;
-            --solana: #9945ff;
-            --solana-hover: #8332e8;
-            --success: #10b981;
         }
 
         * {
@@ -73,98 +70,30 @@
         .donate-desc {
             color: var(--muted);
             font-size: 0.9rem;
-            margin-bottom: 20px;
-        }
-
-        .buttons {
-            display: flex;
-            gap: 12px;
-            justify-content: center;
-            flex-wrap: wrap;
             margin-bottom: 22px;
         }
 
-        .btn {
+        .btn-brave {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 12px 22px;
+            padding: 13px 24px;
             border-radius: 10px;
             font-weight: 600;
             font-size: 0.95rem;
             text-decoration: none;
             color: #ffffff;
-            transition: background-color 0.2s, transform 0.1s;
-            cursor: pointer;
-            border: none;
-        }
-
-        .btn:active {
-            transform: scale(0.98);
-        }
-
-        .btn-sol {
-            background-color: var(--solana);
-        }
-
-        .btn-sol:hover {
-            background-color: var(--solana-hover);
-        }
-
-        .btn-bat {
             background-color: var(--brave);
+            transition: background-color 0.2s, transform 0.1s;
+            margin-bottom: 18px;
         }
 
-        .btn-bat:hover {
+        .btn-brave:hover {
             background-color: var(--brave-hover);
         }
 
-        .wallet-box {
-            background-color: var(--bg);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 8px 8px 8px 12px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            margin-bottom: 14px;
-        }
-
-        .wallet-box:focus-within {
-            border-color: var(--solana);
-        }
-
-        .wallet-input {
-            width: 100%;
-            background: transparent;
-            border: none;
-            outline: none;
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 0.85rem;
-            color: var(--text);
-        }
-
-        .wallet-input::placeholder {
-            color: var(--muted);
-        }
-
-        .btn-copy {
-            background-color: #262b38;
-            color: var(--text);
-            padding: 8px 14px;
-            font-size: 0.82rem;
-            border-radius: 8px;
-            flex-shrink: 0;
-        }
-
-        .btn-copy:hover {
-            background-color: #32394a;
-        }
-
-        .btn-copy.copied {
-            background-color: var(--success);
-            color: #ffffff;
+        .btn-brave:active {
+            transform: scale(0.98);
         }
 
         .hint {
@@ -199,79 +128,24 @@
 
         <h2>Apoie meu trabalho</h2>
         <p class="donate-desc">
-            Contribua diretamente via <strong>Rede Solana</strong> usando a Brave Wallet, Phantom ou Solflare:
+            Acesse minha página oficial de contribuição no <strong>Brave Creators</strong> para escolher a moeda, o
+            valor e apoiar via QR Code ou carteira:
         </p>
 
-        <div class="buttons">
-            <!-- Botão para Doar SOL -->
-            <a class="btn btn-sol" id="btnSol"
-                href="solana:AxZREcU1Wu7isR3y5LwPw6ag2aFA5nerPZCHqisiGKj8?label=Doacao&message=Obrigado%20pelo%20apoio">
-                Doar SOL
-            </a>
-
-            <!-- Botão para Doar BAT (Rede Solana) -->
-            <a class="btn btn-bat" id="btnBat"
-                href="solana:AxZREcU1Wu7isR3y5LwPw6ag2aFA5nerPZCHqisiGKj8?spl-token=EPeUFDgHRxs9xxEPVaL6kfGQvCon7jmAWKVUHuux1Tpz&label=Doacao%20BAT&message=Obrigado%20pelo%20apoio">
-                Doar BAT
-            </a>
-        </div>
-
-        <div class="wallet-box">
-            <input type="text" class="wallet-input" id="walletAddress" value=""
-                placeholder="Cole ou digite seu endereço Solana aqui" aria-label="Endereço público Solana">
-            <button type="button" class="btn btn-copy" id="copyBtn" onclick="copyAddress()">Copiar</button>
-        </div>
+        <a class="btn-brave" href="https://publishers.basicattentiontoken.org/en/c/8eqs6LztpH" target="_blank"
+            rel="noopener noreferrer">
+            Apoiar via Brave Creators
+        </a>
 
         <p class="hint">
             Dica: Se estiver usando o navegador <strong>Brave</strong>, você também pode clicar no ícone <strong>Brave
-                Rewards</strong> na barra de endereços.
+                Rewards</strong> (triângulo na barra de endereços) para enviar uma gorjeta diretamente por este site.
         </p>
 
         <div class="footer">
             <a href="https://github.com/jobson-almeida" target="_blank" rel="noopener">GitHub (@jobson-almeida)</a>
         </div>
     </main>
-
-    <script>
-        const inputEl = document.getElementById("walletAddress");
-        const btnSol = document.getElementById("btnSol");
-        const btnBat = document.getElementById("btnBat");
-
-        function updateDonateLinks() {
-            const addr = inputEl.value.trim();
-            btnSol.href = `solana:${addr}?label=Doacao&message=Obrigado%20pelo%20apoio`;
-            btnBat.href = `solana:${addr}?spl-token=EPeUFDgHRxs9xxEPVaL6kfGQvCon7jmAWKVUHuux1Tpz&label=Doacao%20BAT&message=Obrigado%20pelo%20apoio`;
-        }
-
-        inputEl.addEventListener("input", updateDonateLinks);
-        updateDonateLinks();
-
-        function copyAddress() {
-            const address = inputEl.value.trim();
-            const btn = document.getElementById("copyBtn");
-
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(address).then(() => showCopied(btn)).catch(() => fallbackCopy(address, btn));
-            } else {
-                fallbackCopy(address, btn);
-            }
-        }
-
-        function fallbackCopy(text, btn) {
-            inputEl.select();
-            document.execCommand("copy");
-            showCopied(btn);
-        }
-
-        function showCopied(btn) {
-            btn.innerText = "Copiado!";
-            btn.classList.add("copied");
-            setTimeout(() => {
-                btn.innerText = "Copiar";
-                btn.classList.remove("copied");
-            }, 2000);
-        }
-    </script>
 
 </body>
 
