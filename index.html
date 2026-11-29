@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jobson Almeida — Projetos & Apoio</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --card: #181b23;
+      --border: #2a2f3d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --brave: #ff5500;
+      --brave-hover: #e04b00;
+      --solana: #9945ff;
+      --solana-hover: #8332e8;
+      --success: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 540px;
+      width: 100%;
+      padding: 36px 28px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 28px;
+    }
+
+    .divider {
+      height: 1px;
+      background-color: var(--border);
+      margin: 24px 0;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .donate-desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      color: #ffffff;
+      transition: background-color 0.2s, transform 0.1s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-sol {
+      background-color: var(--solana);
+    }
+
+    .btn-sol:hover {
+      background-color: var(--solana-hover);
+    }
+
+    .btn-bat {
+      background-color: var(--brave);
+    }
+
+    .btn-bat:hover {
+      background-color: var(--brave-hover);
+    }
+
+    .wallet-box {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .wallet-address {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      user-select: all;
+    }
+
+    .btn-copy {
+      background-color: #262b38;
+      color: var(--text);
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-copy:hover {
+      background-color: #32394a;
+    }
+
+    .btn-copy.copied {
+      background-color: var(--success);
+      color: #ffffff;
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .footer {
+      margin-top: 26px;
+      font-size: 0.85rem;
+    }
+
+    .footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      color: var(--text);
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <h1>Olá, eu sou o Jobson</h1>
+    <p class="subtitle">Bem-vindo à minha página pessoal. Aqui compartilho meus projetos, códigos e estudos.</p>
+
+    <div class="divider"></div>
+
+    <h2>Apoie meu trabalho</h2>
+    <p class="donate-desc">
+      Contribua diretamente via <strong>Rede Solana</strong> usando a Brave Wallet, Phantom ou Solflare:
+    </p>
+
+    <div class="buttons">
+      <!-- Botão para Doar SOL -->
+      <a class="btn btn-sol"
+         href="solana:AxZREcU1Wu7isR3y5LwPw6ag2aFA5nerPZCHqisiGKj8?label=Doacao&message=Obrigado%20pelo%20apoio">
+        Doar SOL
+      </a>
+
+      <!-- Botão para Doar BAT (Rede Solana) -->
+      <a class="btn btn-bat"
+         href="solana:AxZREcU1Wu7isR3y5LwPw6ag2aFA5nerPZCHqisiGKj8?spl-token=EPeUFDgHRxs9xxEPVaL6kfGQvCon7jmAWKVUHuux1Tpz&label=Doacao%20BAT&message=Obrigado%20pelo%20apo
