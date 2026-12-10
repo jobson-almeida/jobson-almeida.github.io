@@ -1,0 +1,20 @@
+export const j_ob = {
+    "repos": [
+        "fterceiraidade-backend-go: API REST em Go com PostgreSQL para gerenciamento de cursos: Fev 2, 2024: Go",
+        "user-registration-api-twilio: Utilizando a Twilio como ativação de cadastro por meio de um código enviado por SMS.: Jan 3, 2024: TypeScript",
+        "nodejs-typescript-prisma: Estudo Nodejs, Typescript e Prisma com práticas de Clean Architecture: Fev 4, 2023: TypeScript",
+        "fterceiraidade-frontend: Painel administrativo em Next.js e React, reúne dados de estudantes, professores, cursos, turmas, questões e avaliações, além de gráficos de desempenho, e usa uma API simulada com json-server.: Abr 3, 2021: JavaScript",
+        "termfolio: Termfolio é um portfólio web apresentado como um terminal interativo.: Dez 10, 2026: TypeScript"
+    ],
+    "help": [
+        "ls|Lista os repositórios.|",
+        "cd|Abre um repositório em uma nova aba.|Uso: cd [REPOSITÓRIO]",
+        "rename|Altera o nome de usuário do prompt.|Uso: rename [usuário]",
+        "stat|Exibe informações de um repositório específico.|Uso: stat REPOSITÓRIO...",
+        "fastfetch|Exibe um resumo do sistema, do terminal e do currículo.|",
+        "curriculum|Abre o PDF do currículo em uma nova aba.|",
+        "donation|Abre a página de doação para apoiar o desenvolvimento em uma nova aba.|",
+        "feedback|Abre seu cliente de email padrão para enviar feedback.|",
+        "clear|Limpa a tela.|"
+    ]
+}

@@ -1,0 +1,25 @@
+:root {
+  --text: #ffffff;
+  --text-h: #ffffff;
+  --bg: #171422;
+  --border: #2e303a;
+  --code-bg: #1f2028;
+  --accent: #61dafb;
+  --accent-bg: rgba(97, 218, 251, 0.15);
+  --accent-border: rgba(97, 218, 251, 0.5);
+  --social-bg: rgba(47, 48, 58, 0.5);
+  --shadow:
+    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  font-family: monospace;
+  font-size: 11pt;
+}

@@ -1,0 +1,281 @@
+html,
+body {
+    padding: 0;
+    margin: 0;
+    background: #171422;
+    font-family: monospace;
+    font-size: 11pt;
+    line-height: 1.2;
+    font-synthesis: weight style;
+    font-kerning: normal;
+    font-variant-ligatures: contextual;
+    font-optical-sizing: auto;
+    text-rendering: optimizeLegibility;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.overlaybell {
+    z-index: -1;
+    background-color: #9e81c4;
+    max-width: 85%;
+    width: 85%;
+    height: 100vh;
+    position: absolute;
+    left: 15%;
+    opacity: 0%;
+}
+
+.creditroll {
+    background-color: #dddad6;
+    text-align: right;
+    font-family: "Fira Code", monospace;
+    padding-right: 10px;
+    color: #171422;
+}
+
+.container {
+    overflow: hidden;
+    width: 100%;
+    height: 96vh;
+    padding: 0 0.5rem;
+    display: flex;
+    flex-direction: row;
+    align-items: left;
+    color: #ffffff;
+    font-family: inherit;
+    line-height: 1.2;
+    white-space: pre-wrap;
+    position: relative;
+}
+
+.terminalcontainer {
+    flex-direction: row;
+    display: flex;
+    align-items: center;
+    font-family: inherit;
+    font-size: inherit;
+}
+
+.termelements {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+.fastfetch {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+    max-width: 100%;
+    margin: 0.5rem 0 1rem;
+    white-space: normal;
+}
+
+.fastfetchLogo {
+    flex: 0 0 auto;
+    margin: 0;
+    color: #ffffff;
+    font: inherit;
+    font-family: inherit;
+    line-height: 1.25;
+    white-space: pre;
+}
+
+.fastfetchInfo {
+    min-width: 0;
+    margin: 0;
+}
+
+.fastfetchTitle {
+    display: table;
+    color: #c01c28;
+    line-height: 1.2;
+    padding-bottom: 0.60rem;
+    margin-bottom: 0.60rem;
+    font-weight: bold;
+
+    background-image: linear-gradient(to right,
+            #D0CFCC 0 4px,
+            transparent 4px 9px);
+    background-position: left bottom;
+    background-size: 9px 1px;
+    background-repeat: repeat-x;
+}
+
+.fastfetchDetails {
+    margin: 0;
+}
+
+.fastfetchRow {
+    display: flex;
+    align-items: baseline;
+    gap: 1ch;
+    line-height: 1.2;
+}
+
+.fastfetchLabel {
+    color: #c01c28;
+    font-weight: 700;
+}
+
+.fastfetchValue {
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    .fastfetch {
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .fastfetch {
+        flex-direction: column;
+    }
+}
+
+.ekpixel {
+    background-color: #ffffff;
+    height: 1.2em;
+    display: inline-block;
+    width: 10px;
+    animation: blinker 1s step-end infinite;
+    z-index: 1;
+}
+
+@keyframes blinker {
+    50% {
+        opacity: 0;
+    }
+}
+
+.navBar {
+    white-space: pre-line;
+    padding: 10px 10px 10px 10px;
+    border-right-style: solid;
+    border-right-color: #dddad6;
+    max-width: 15%;
+    width: 15%;
+}
+
+.tconpadding {
+    padding: 10px 10px 10px 10px;
+}
+
+.terminal {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    overflow-y: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.terminal::-webkit-scrollbar {
+    display: none;
+}
+
+.hrefcol {
+    font-style: italic;
+    text-decoration-line: underline;
+    color: #62a6f3;
+}
+
+.terminput {
+    background-color: #171422;
+    border: none;
+    color: #ffffff;
+    outline-width: 0;
+    caret-color: #ffffff;
+    font-family: inherit;
+    font-size: inherit;
+    resize: horizontal;
+    margin-left: 0px;
+    padding-left: 0px;
+    padding-right: 0px;
+    margin-right: 0px;
+    caret-color: #171422;
+}
+
+.main {
+    padding: 5rem 0;
+    flex: 1;
+    display:
+        flex;
+    flex-direction:
+        column;
+    justify-content:
+        center;
+    align-items:
+        center;
+}
+
+.footer {
+    width: 100%;
+    height: 100px;
+    border-top: 1px solid #eaeaea;
+    display:
+        flex;
+    justify-content:
+        center;
+    align-items:
+        center;
+}
+
+.footer a {
+    display:
+        flex;
+    justify-content:
+        center;
+    align-items:
+        center;
+    flex-grow: 1;
+}
+
+.title a {
+    color:
+        #0070f3;
+    text-decoration:
+        none;
+}
+
+.title a:hover,
+.title a:focus,
+.title a:active {
+    text-decoration:
+        underline;
+}
+
+.title {
+    margin: 0;
+    line-height: 1.15;
+    font-size: 4rem;
+}
+
+.title,
+.description {
+    text-align:
+        center;
+}
+
+.description {
+    line-height: 1.5;
+    font-size: 1.5rem;
+}
+
+@media (max-width: 600px) {
+    .grid {
+        width: 100%;
+        flex-direction:
+            column;
+    }
+}
