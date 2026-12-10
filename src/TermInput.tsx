@@ -149,7 +149,8 @@ function invokeParser(content: string) {
             }
 
         } else if (/^cd\s+[a-zA-Z0-9._-]+$/i.test(content)) {
-            const repository = content.slice(2).trim();
+            let repository = content.slice(2).trim();
+            if (repository === "termfolio") repository = "jobson-almeida.github.io"
             window.open(`https://github.com/jobson-almeida/${repository}`);
 
         } else if (content === "stat") {
